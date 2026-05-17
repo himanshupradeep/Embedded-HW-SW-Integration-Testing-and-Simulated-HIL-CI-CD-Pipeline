@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title> HIL Demo — CI Report</title>
+  <style>
+    body { font-family: monospace; background: #0d0f14; color: #c8cdd8; padding: 40px; }
+    h1   { color: #e8ff40; }
+    h2   { color: #40c8ff; border-bottom: 1px solid #1e2330; padding-bottom: 8px; }
+    table{ border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th   { background: #13161d; color: #e8ff40; padding: 10px 16px; text-align: left;
+            border: 1px solid #1e2330; font-size: 12px; letter-spacing: 1px; }
+    td   { padding: 10px 16px; border: 1px solid #1e2330; font-size: 13px; }
+    tr:hover td { background: rgba(255,255,255,0.03); }
+    .overall { display:inline-block; padding:8px 24px; font-size:18px; font-weight:bold;
+                border-radius:4px; margin: 16px 0;
+                background: #2ecc71;
+                color: #000; }
+    .meta    { color: #5a6070; font-size: 12px; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <h1> HIL Demo - CI/CD Report</h1>
+  <div class="meta">Generated: 2026-05-14 21:57:01 &nbsp;|&nbsp; Commit: a3f91bc &nbsp;|&nbsp; Branch: feature/obstacle-detection</div>
+  <div class="overall">✓  PIPELINE PASSED</div>
+
+  <h2>Stage Results</h2>
+  <table>
+    <tr><th>Stage</th><th>Result</th><th>Duration</th><th>Detail</th></tr>
+    
+        <tr>
+          <td>checkout</td>
+          <td style="color:#2ecc71;font-weight:bold">PASS</td>
+          <td>0.5s</td>
+          <td style="color:#aaa"></td>
+        </tr>
+        <tr>
+          <td>install</td>
+          <td style="color:#2ecc71;font-weight:bold">PASS</td>
+          <td>0.2s</td>
+          <td style="color:#aaa"></td>
+        </tr>
+        <tr>
+          <td>lint</td>
+          <td style="color:#2ecc71;font-weight:bold">PASS</td>
+          <td>0.0s</td>
+          <td style="color:#aaa"></td>
+        </tr>
+        <tr>
+          <td>unit</td>
+          <td style="color:#2ecc71;font-weight:bold">PASS</td>
+          <td>0.7s</td>
+          <td style="color:#aaa">============================= 19 passed in 0.35s ==============================</td>
+        </tr>
+        <tr>
+          <td>sil</td>
+          <td style="color:#2ecc71;font-weight:bold">PASS</td>
+          <td>0.8s</td>
+          <td style="color:#aaa">============================== 5 passed in 0.23s ==============================</td>
+        </tr>
+        <tr>
+          <td>hil</td>
+          <td style="color:#2ecc71;font-weight:bold">PASS</td>
+          <td>3.8s</td>
+          <td style="color:#aaa">6/6 HIL checks passed</td>
+        </tr>
+  </table>
+
+  <h2>What This Demonstrates</h2>
+  <ul>
+    <li><b>Sensor Emulation</b>: Camera frames (numpy), Lidar point clouds, IMU, GNSS — all simulated in Python</li>
+    <li><b>Restbus Simulation</b>: CAN bus with message IDs, payloads, timing — no physical hardware needed for demo</li>
+    <li><b>ECU Logic</b>: Watchdog, emergency brake, P-controller — tested via CAN output assertions</li>
+    <li><b>Staged CI</b>: Lint → Unit → SIL → HIL → Report — matching real AV development pipelines</li>
+    <li><b>HIL Concept</b>: Stage 5 shows flash → CAN connect → Restbus → replay → validate → release rig</li>
+  </ul>
+</body>
+</html>
